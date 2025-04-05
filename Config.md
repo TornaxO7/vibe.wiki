@@ -104,8 +104,8 @@ This is for people who would like to decorate the bars by writing the fragment s
 You can write the fragment shader in `wgsl` or `glsl`.
 There are some variables which you can access:
 
-- `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.wgsl
-- `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.glsl
+- `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.wgsl
+- `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.glsl
 
 Here's an example in `wgsl`:
 
