@@ -102,7 +102,10 @@ low_presence = [0, 0, 255, 255]  # [red, green, blue, alpha]
 
 This is for people who would like to decorate the bars by writing the fragment shader on their own :D
 You can write the fragment shader in `wgsl` or `glsl`.
-There are some variables which you can access: - `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.wgsl - `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.glsl
+There are some variables which you can access:
+
+- `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.wgsl
+- `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/fragment_preamble.glsl
 
 Here's an example in `wgsl`:
 
