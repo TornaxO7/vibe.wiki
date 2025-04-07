@@ -78,6 +78,8 @@ In addition to the config above, you have to pick one `Bars variation`:
 
 #### Bars variation - Color
 
+![Example image](./images/bars_solid_color.png)
+
 Give each bar a solid color:
 
 ```toml
@@ -87,6 +89,8 @@ Color = [0, 255, 255, 255] # [red, green, blue, alpha]
 ```
 
 #### Bars variation - Presence gradient
+
+![Example image](./images/bars_with_presence_gradient.png)
 
 If the bar is relatively small, it will use the given `low_presence` color.
 The higher the bar is, the more it will use `high_presence` instead.
@@ -99,6 +103,8 @@ low_presence = [13, 0, 82, 255]  # [red, green, blue, alpha]
 ```
 
 #### Bars variation - FragmentCode
+
+![Example image](./images/bars_with_fragment_code.png)
 
 This is for people who would like to decorate the bars by writing the fragment shader on their own :D
 You can write the fragment shader in `wgsl` or `glsl`.
@@ -221,6 +227,8 @@ void main() {
 ```
 
 ### Aurodio
+
+![Example image](./images/aurodio.png)
 
 Something similar to this one: <https://www.shadertoy.com/view/3XfGD4>.
 The config looks as follows:
