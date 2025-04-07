@@ -94,8 +94,8 @@ The higher the bar is, the more it will use `high_presence` instead.
 ```toml
 [components.Bars.variant.PresenceGradient]
 # each value must be within the range 0-255
-high_presence = [255, 0, 0, 255] # [red, green, blue, alpha]
-low_presence = [0, 0, 255, 255]  # [red, green, blue, alpha]
+high_presence = [0, 255, 255, 255] # [red, green, blue, alpha]
+low_presence = [13, 0, 82, 255]  # [red, green, blue, alpha]
 ```
 
 #### Bars variation - FragmentCode
