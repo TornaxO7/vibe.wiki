@@ -61,19 +61,18 @@ max_height = 0.75
 [components.Bars.audio_conf]
 amount_bars = 60
 
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "InOutSine"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most. (should be within the range [0, 1])
+sensitivity = 0.1
+
 # Set the frequency range (in Hz) which it should visualize.
 [components.Bars.audio_conf.freq_range]
 start = 50
 end = 10000
-
-# Set the bar sensitivity. Each should be within the range [0, 1].
-# - `min`: The minimal changing rate for each bar. Especially interesting for very small changes.
-#          If the bars are "jittering" too much in your opinion then you can decrease this value otherwise increase the value.
-# - `max`: The maximal changing rate for each bar. Especially interesting for big changes (jump a high distance down or up).
-#          If you want the bars to jump "slower", you can decrease this value, otherwise increase the value.
-[components.Bars.audio_conf.sensitivity]
-min = 0.05
-max = 0.2
 ```
 
 #### Bars - Color
@@ -159,19 +158,18 @@ The config looks as follows:
 [components.FragmentCanvas.audio_conf]
 amount_bars = 60
 
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "InOutSine"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most. (should be within the range [0, 1])
+sensitivity = 0.1
+
 # Set the frequency range (in Hz) which it should visualize.
 [components.FragmentCanvas.audio_conf.freq_range]
 start = 50
 end = 10000
-
-# Set the bar sensitivity.
-# - `min`: The minimal changing rate for each bar. Especially interesting for very small changes.
-#          If the bars are "jittering" too much in your opinion then you can decrease this value otherwise increase the value.
-# - `max`: The maximal changing rate for each bar. Especially interesting for big changes (jump a high distance down or up).
-#          If you want the bars to jump "slower", you can decrease this value, otherwise increase the value.
-[components.FragmentCanvas.audio_conf.sensitivity]
-min = 0.05000000074505806
-max = 0.20000000298023224
 ```
 
 #### Fragment code
@@ -218,6 +216,43 @@ void main() {
     fragColor = vec4(col, 1.);
 }
 """
+```
+
+### Aurodio
+
+Something similar to this one: <https://www.shadertoy.com/view/3XfGD4>.
+The config looks as follows:
+
+```toml
+[components.Aurodio]
+# rgb colors. Each values has to be within the range [0, 255].
+base_color = [0, 122, 122]
+# set the speed on how the whole canvas moves. The higher your value, the faster it moves.
+movement_speed = 0.009999999776482582
+
+[components.Aurodio.audio_conf]
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "InOutSine"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most. (should be within the range [0, 1])
+sensitivity = 0.1
+
+# You can add any amount of those `[[components.Aurodio.audio_conf.freq_ranges]]`.
+# Each one will be used to render one layer of those glowing lines.
+#
+# Note: Don't add too many since they will increase the computing power significantly for your gpu!
+[[components.Aurodio.audio_conf.freq_ranges]]
+# the starting frequency range the lines should listen to
+start = 50
+# the ending frequency range the lines should listen to
+end = 250
+
+# # Uncomment this block to add a second layer of "lines".
+# [[components.Aurodio.audio_conf.freq_ranges]]
+# start = 500
+# end = 2000
 ```
 
 # Extra information
