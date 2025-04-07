@@ -248,14 +248,14 @@ sensitivity = 0.1
 # Note: Don't add too many since they will increase the computing power significantly for your gpu!
 [[components.Aurodio.layers]]
 # start and end frequency (in Hz) which the layer should "listen" to
-freq_range = { start = 200, end = 250 }
+freq_range = { start = 50, end = 500 }
 # decide how far out you'd like to zoom for the layer. The highe trhe value, the more "cells"
 # you are going to see
 zoom_factor = 5.0
 
 # # Uncomment this block to add a second layer of "lines".
 # [[components.Aurodio.layers]]
-# freq_range = { start = 500, end = 2000 }
+# freq_range = { start = 600, end = 2000 }
 # zoom_factor = 10.0
 ```
 
