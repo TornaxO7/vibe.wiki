@@ -63,7 +63,7 @@ amount_bars = 60
 
 # Set the ease behaviour of the audio changes.
 # You can get an overview here: https://easings.net/
-easing = "InOutSine"
+easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
 # audio should react at most. (should be within the range [0, 1])
@@ -162,7 +162,7 @@ amount_bars = 60
 
 # Set the ease behaviour of the audio changes.
 # You can get an overview here: https://easings.net/
-easing = "InOutSine"
+easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
 # audio should react at most. (should be within the range [0, 1])
@@ -235,7 +235,7 @@ movement_speed = 0.009999999776482582
 [components.Aurodio.audio_conf]
 # Set the ease behaviour of the audio changes.
 # You can get an overview here: https://easings.net/
-easing = "InOutSine"
+easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
 # audio should react at most. (should be within the range [0, 1])
