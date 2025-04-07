@@ -75,7 +75,9 @@ start = 50
 end = 10000
 ```
 
-#### Bars - Color
+In addition to the config above, you have to pick one `Bars variation`:
+
+#### Bars variation - Color
 
 Give each bar a solid color:
 
@@ -85,7 +87,7 @@ Give each bar a solid color:
 Color = [0, 255, 255, 255] # [red, green, blue, alpha]
 ```
 
-#### Bars - Presence gradient
+#### Bars variation - Presence gradient
 
 If the bar is relatively small, it will use the given `low_presence` color.
 The higher the bar is, the more it will use `high_presence` instead.
@@ -97,7 +99,7 @@ high_presence = [255, 0, 0, 255] # [red, green, blue, alpha]
 low_presence = [0, 0, 255, 255]  # [red, green, blue, alpha]
 ```
 
-#### Bars - FragmentCode
+#### Bars variation - FragmentCode
 
 This is for people who would like to decorate the bars by writing the fragment shader on their own :D
 You can write the fragment shader in `wgsl` or `glsl`.
