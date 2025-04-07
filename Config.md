@@ -31,7 +31,6 @@ Each output-config has the following structure:
 # set to `false` if you don't want to have any shaders on the given output
 enable = true
 
-[[components]]
 # now add as many components/shaders as you want. They will be rendered sequentially.
 # See below for a list of components which you can copy+paste and tweak afterwards
 ```
@@ -49,7 +48,7 @@ There are multiple variations of this (bars with different effects/how you can d
 The general config looks as follows:
 
 ```toml
-
+[[components]]
 [components.Bars]
 # set the maximum height for the bars.
 # Examples:
@@ -156,6 +155,7 @@ If you want to use the shadertoy-shaders, you generally need to do the following
 The config looks as follows:
 
 ```toml
+[[components]]
 # Set the length of the `freqs` buffer (aka. the amount of bars)
 [components.FragmentCanvas.audio_conf]
 amount_bars = 60
@@ -226,6 +226,7 @@ Something similar to this one: <https://www.shadertoy.com/view/3XfGD4>.
 The config looks as follows:
 
 ```toml
+[[components]]
 [components.Aurodio]
 # rgb colors. Each values has to be within the range [0, 255].
 base_color = [0, 122, 122]
@@ -241,20 +242,21 @@ easing = "OutCubic"
 # audio should react at most. (should be within the range [0, 1])
 sensitivity = 0.1
 
-# You can add any amount of those `[[components.Aurodio.audio_conf.freq_ranges]]`.
+# You can add any amount of those `[[components.Aurodio.layers]]`.
 # Each one will be used to render one layer of those glowing lines.
 #
 # Note: Don't add too many since they will increase the computing power significantly for your gpu!
-[[components.Aurodio.audio_conf.freq_ranges]]
-# the starting frequency range the lines should listen to
-start = 50
-# the ending frequency range the lines should listen to
-end = 250
+[[components.Aurodio.layers]]
+# start and end frequency (in Hz) which the layer should "listen" to
+freq_range = { start = 200, end = 250 }
+# decide how far out you'd like to zoom for the layer. The highe trhe value, the more "cells"
+# you are going to see
+zoom_factor = 5.0
 
 # # Uncomment this block to add a second layer of "lines".
-# [[components.Aurodio.audio_conf.freq_ranges]]
-# start = 500
-# end = 2000
+# [[components.Aurodio.layers]]
+# freq_range = { start = 500, end = 2000 }
+# zoom_factor = 10.0
 ```
 
 # Extra information
