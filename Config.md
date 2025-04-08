@@ -15,6 +15,11 @@ power_preference = "low-power"
 #  - It's recommended to let it be `VULKAN`
 #  - Writing each letter CAPITALIZED is required!
 backend = "VULKAN"
+
+# # (optional)
+# # You can pass the name of your gpu explicitely by setting its name.
+# # Just uncomment the line below, `vibe` will throw an error and list you all available devices it can find. Copy+paste then the device name you'd like to ues for `vibe`.
+# gpu_name = "<your gpu>"
 ```
 
 # Output config file format
