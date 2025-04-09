@@ -118,39 +118,46 @@ There are some variables which you can access:
 - `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.wgsl
 - `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.glsl
 
-Here's an example in `wgsl`:
+#### `wgsl` example
 
 ```toml
 [components.Bars.variant.FragmentCode]
-Wgsl = """
-@fragment
-fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
-    var color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
+language = "Wgsl"
 
-    // apply gamma correction
-    const GAMMA: f32 = 2.2;
-    color.r = pow(color.r, GAMMA);
-    color.g = pow(color.g, GAMMA);
-    color.b = pow(color.b, GAMMA);
-    return vec4<f32>(color, 1. - pos.y / iResolution.y);
-}
-"""
+path = "/tmp/fragment_code.wgsl"
+# or inline the code directly:
+# code = """
+# @fragment
+# fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+#     var color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
+#
+#     // apply gamma correction
+#     const GAMMA: f32 = 2.2;
+#     color.r = pow(color.r, GAMMA);
+#     color.g = pow(color.g, GAMMA);
+#     color.b = pow(color.b, GAMMA);
+#     return vec4<f32>(color, 1. - pos.y / iResolution.y);
+# }
+# """
 ```
 
-And here's an example in `glsl`:
+#### `glsl` example
 
 ```toml
 [components.Bars.variant.FragmentCode]
-Glsl = """
-void main() {
-    vec3 col = sin(vec3(2., 4., 8.) * iTime * .25) * .2 + .6;
-
-    const float GAMMA = 2.2;
-    col.r = pow(col.r, GAMMA);
-    col.g = pow(col.g, GAMMA);
-    col.b = pow(col.b, GAMMA);
-    fragColor = vec4(col, 1. - gl_FragCoord.y / iResolution.y);
-}
+language = "Glsl"
+path = "/tmp/fragment_code.glsl"
+# or inline the code directly:
+# code = """
+# void main() {
+#     vec3 col = sin(vec3(2., 4., 8.) * iTime * .25) * .2 + .6;
+#
+#     const float GAMMA = 2.2;
+#     col.r = pow(col.r, GAMMA);
+#     col.g = pow(col.g, GAMMA);
+#     col.b = pow(col.b, GAMMA);
+#     fragColor = vec4(col, 1. - gl_FragCoord.y / iResolution.y);
+# }
 """
 ```
 
@@ -193,41 +200,48 @@ Here are the global variables which you can access in your fragment shader:
 - `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/fragment_canvas/fragment_preamble.wgsl
 - `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/fragment_canvas/fragment_preamble.glsl
 
-Here's an example with `wgsl`:
+#### `wgsl` example
 
 ```toml
 [components.FragmentCanvas.fragment_code]
-Wgsl = """
-@fragment
-fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
-    // create a black screen
-    var color = vec3(0.);
-
-    // apply gamma correction
-    const GAMMA: f32 = 2.2;
-    color.r = pow(color.r, GAMMA);
-    color.g = pow(color.g, GAMMA);
-    color.b = pow(color.b, GAMMA);
-    return vec4<f32>(color, 1.);
-}
+language = "Wgsl"
+path = "/tmp/fragment_code.wgsl"
+# or inline the code directly:
+# code = """
+# @fragment
+# fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+#     // create a black screen
+#     var color = vec3(0.);
+#
+#     // apply gamma correction
+#     const GAMMA: f32 = 2.2;
+#     color.r = pow(color.r, GAMMA);
+#     color.g = pow(color.g, GAMMA);
+#     color.b = pow(color.b, GAMMA);
+#     return vec4<f32>(color, 1.);
+# }
 """
 ```
 
-And here's an example with `glsl`:
+#### `glsl` example
 
 ```toml
-Glsl = """
-void main() {
-    // also create a black screen...
-    vec3 col = vec3(0.);
-
-    // gamma correction
-    const float GAMMA = 2.2;
-    col.r = pow(col.r, GAMMA);
-    col.g = pow(col.g, GAMMA);
-    col.b = pow(col.b, GAMMA);
-    fragColor = vec4(col, 1.);
-}
+[components.FragmentCanvas.fragment_code]
+language = "Glsl"
+path = "/tmp/fragment_code.glsl"
+# or inline the code directly
+# code = """
+# void main() {
+#     // also create a black screen...
+#     vec3 col = vec3(0.);
+#
+#     // gamma correction
+#     const float GAMMA = 2.2;
+#     col.r = pow(col.r, GAMMA);
+#     col.g = pow(col.g, GAMMA);
+#     col.b = pow(col.b, GAMMA);
+#     fragColor = vec4(col, 1.);
+# }
 """
 ```
 
