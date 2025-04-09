@@ -118,7 +118,7 @@ There are some variables which you can access:
 - `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.wgsl
 - `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.glsl
 
-#### `wgsl` example
+##### `wgsl` example
 
 ```toml
 [components.Bars.variant.FragmentCode]
@@ -141,7 +141,7 @@ path = "/tmp/fragment_code.wgsl"
 # """
 ```
 
-#### `glsl` example
+##### `glsl` example
 
 ```toml
 [components.Bars.variant.FragmentCode]
@@ -158,7 +158,7 @@ path = "/tmp/fragment_code.glsl"
 #     col.b = pow(col.b, GAMMA);
 #     fragColor = vec4(col, 1. - gl_FragCoord.y / iResolution.y);
 # }
-"""
+# """
 ```
 
 ### Fragment canvas
@@ -200,7 +200,7 @@ Here are the global variables which you can access in your fragment shader:
 - `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/fragment_canvas/fragment_preamble.wgsl
 - `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/fragment_canvas/fragment_preamble.glsl
 
-#### `wgsl` example
+##### `wgsl` example
 
 ```toml
 [components.FragmentCanvas.fragment_code]
@@ -220,7 +220,7 @@ path = "/tmp/fragment_code.wgsl"
 #     color.b = pow(color.b, GAMMA);
 #     return vec4<f32>(color, 1.);
 # }
-"""
+# """
 ```
 
 #### `glsl` example
@@ -242,7 +242,7 @@ path = "/tmp/fragment_code.glsl"
 #     col.b = pow(col.b, GAMMA);
 #     fragColor = vec4(col, 1.);
 # }
-"""
+# """
 ```
 
 ### Aurodio
