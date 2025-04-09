@@ -223,7 +223,7 @@ path = "/tmp/fragment_code.wgsl"
 # """
 ```
 
-#### `glsl` example
+##### `glsl` example
 
 ```toml
 [components.FragmentCanvas.fragment_code]
