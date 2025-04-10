@@ -294,11 +294,6 @@ zoom_factor = 5.0
 # zoom_factor = 10.0
 ```
 
-# Extra information
-
-If you want to have a live-renderer to tweak around easier, just compile [shady-toy] with the following command: `cargo run --release --no-default-features --features=audio,resolution,time`.
-`vibe` uses the same library as [shady-toy] and hence it should produce compatible shaders for `vibe`.
-
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
