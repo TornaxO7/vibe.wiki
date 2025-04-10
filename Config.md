@@ -2,7 +2,7 @@ Welcome to the config wiki page. This page should help to understand how to conf
 
 # General config file
 
-`~/.config/vibe-daemon/config.toml` contains the config `vibe-daemon` itself and has the following options:
+`~/.config/vibe/config.toml` contains the config `vibe` itself and has the following options:
 
 ```toml
 [graphics_config]
@@ -26,7 +26,15 @@ backend = "VULKAN"
 
 ### Location
 
-Each output (monitor) has its own config file which can you find in `~/.config/vibe-daemon/output_configs/<output-name>.toml`.
+Each output (monitor) has its own config file which can you find in `~/.config/vibe/output_configs/<output-name>.toml`.
+
+### Hot-reloading / Tinkering
+
+You can enable hot-reloading for _one_ output-config by just adding the name of the output you'd like to tinker/hot-reload as an argument to `vibe`.
+
+#### Example
+
+I have `~/.config/vibe/output_configs/HDMI-A-1.toml` on my machine so I just invoke `vibe HDMI-A-1` and a window will pop-up with hot-reloading.
 
 ### Format
 
