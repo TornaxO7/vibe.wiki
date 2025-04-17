@@ -137,13 +137,9 @@ path = "/tmp/fragment_code.wgsl"
 # code = """
 # @fragment
 # fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
-#     var color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
+#     let color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
+#     let alpha = 1. - pos.y / iResolution.y);
 #
-#     // apply gamma correction
-#     const GAMMA: f32 = 2.2;
-#     color.r = pow(color.r, GAMMA);
-#     color.g = pow(color.g, GAMMA);
-#     color.b = pow(color.b, GAMMA);
 #     return vec4<f32>(color, 1. - pos.y / iResolution.y);
 # }
 # """
@@ -159,12 +155,9 @@ path = "/tmp/fragment_code.glsl"
 # code = """
 # void main() {
 #     vec3 col = sin(vec3(2., 4., 8.) * iTime * .25) * .2 + .6;
+#     float alpha = 1. - gl_FragCoord.y / iResolution.y;
 #
-#     const float GAMMA = 2.2;
-#     col.r = pow(col.r, GAMMA);
-#     col.g = pow(col.g, GAMMA);
-#     col.b = pow(col.b, GAMMA);
-#     fragColor = vec4(col, 1. - gl_FragCoord.y / iResolution.y);
+#     fragColor = vec4(col, alpha);
 # }
 # """
 ```
@@ -176,7 +169,6 @@ If you want to use the shadertoy-shaders, you generally need to do the following
 
 1. Replace the `void mainImage(...)` function _signature_ with `void main()`.
 2. Replace `fragCoord` with `gl_FragCoord` and it should work.
-3. Optional: Apply the gamma correction for "correct" color display (see below in the example glsl code on how to do that).
 
 The config looks as follows:
 
@@ -220,12 +212,6 @@ path = "/tmp/fragment_code.wgsl"
 # fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
 #     // create a black screen
 #     var color = vec3(0.);
-#
-#     // apply gamma correction
-#     const GAMMA: f32 = 2.2;
-#     color.r = pow(color.r, GAMMA);
-#     color.g = pow(color.g, GAMMA);
-#     color.b = pow(color.b, GAMMA);
 #     return vec4<f32>(color, 1.);
 # }
 # """
@@ -242,12 +228,6 @@ path = "/tmp/fragment_code.glsl"
 # void main() {
 #     // also create a black screen...
 #     vec3 col = vec3(0.);
-#
-#     // gamma correction
-#     const float GAMMA = 2.2;
-#     col.r = pow(col.r, GAMMA);
-#     col.g = pow(col.g, GAMMA);
-#     col.b = pow(col.b, GAMMA);
 #     fragColor = vec4(col, 1.);
 # }
 # """
