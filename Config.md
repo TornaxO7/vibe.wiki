@@ -78,7 +78,8 @@ amount_bars = 60
 easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most. (should be within the range [0, 1])
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
 sensitivity = 0.1
 
 # Set the frequency range (in Hz) which it should visualize.
@@ -183,7 +184,8 @@ amount_bars = 60
 easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most. (should be within the range [0, 1])
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
 sensitivity = 0.1
 
 # Set the frequency range (in Hz) which it should visualize.
@@ -254,7 +256,8 @@ movement_speed = 0.009999999776482582
 easing = "OutCubic"
 
 # Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most. (should be within the range [0, 1])
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
 sensitivity = 0.1
 
 # You can add any amount of those `[[components.Aurodio.layers]]`.
