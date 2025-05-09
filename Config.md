@@ -83,9 +83,7 @@ easing = "OutCubic"
 sensitivity = 0.1
 
 # Set the frequency range (in Hz) which it should visualize.
-[components.Bars.audio_conf.freq_range]
-start = 50
-end = 10000
+freq_range = { start = 50, end = 10000 }
 ```
 
 In addition to the config above, you have to pick one `Bars variation`:
@@ -189,9 +187,7 @@ easing = "OutCubic"
 sensitivity = 0.1
 
 # Set the frequency range (in Hz) which it should visualize.
-[components.FragmentCanvas.audio_conf.freq_range]
-start = 50
-end = 10000
+freq_range = { start = 50, end = 10000 }
 ```
 
 #### Fragment code
@@ -275,6 +271,73 @@ zoom_factor = 5.0
 # [[components.Aurodio.layers]]
 # freq_range = { start = 600, end = 2000 }
 # zoom_factor = 10.0
+```
+
+### Graph
+
+The config looks as follows:
+
+```toml
+[[components]]
+[components.Graph]
+# set the maximum height for the bars.
+# Examples:
+#   - `1.0` means 100% (it will use your full monitor height for the bars)
+#   - `0.25` means 25% of your full monitor height will be used for the bars
+max_height = 0.5
+
+[components.Graph.audio_conf]
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "OutExponential"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
+sensitivity = 0.1
+
+# Set the frequency range (in Hz) which it should visualize.
+freq_range = {start = 50, end = 10000}
+```
+
+In addition to the config above, you have to pick one `Graph variant`.
+
+#### Graph variant - Color
+
+![Example image](./images/graph_solid_color.png)
+
+Give the graph just a single color:
+
+```toml
+[components.Graph.variant]
+# each value must be within the range 0-255
+Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+```
+
+#### Graph variant - Horizontal gradient
+
+![Example image](./images/graph_horizontal_gradient.png)
+
+Create a horizontal color gradient:
+
+```toml
+[components.Graph.variant.HorizontalGradient]
+# each value must be within the range 0-255
+left = [255, 0, 0, 255] # [red, green, blue, alpha]
+right = [0, 0, 255, 255] # [red, green, blue, alpha]
+```
+
+#### Graph variant - Vertical gradient
+
+![Example image](./images/graph_vertical_gradient.png)
+
+Create a vertical color gradient:
+
+```toml
+[components.Graph.variant.VerticalGradient]
+# each value must be within the range 0-255
+top = [3, 185, 191, 255] # [red, green, blue, alpha]
+bottom = [2, 111, 114, 255] # [red, green, blue, alpha]
 ```
 
 [shadertoy]: https://www.shadertoy.com/
