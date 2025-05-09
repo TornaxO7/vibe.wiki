@@ -297,7 +297,7 @@ easing = "OutExponential"
 sensitivity = 0.1
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = {start = 50, end = 10000}
+freq_range = {start = 50, end = 5000}
 ```
 
 In addition to the config above, you have to pick one `Graph variant`.
