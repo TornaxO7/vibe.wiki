@@ -340,6 +340,58 @@ top = [3, 185, 191, 255] # [red, green, blue, alpha]
 bottom = [2, 111, 114, 255] # [red, green, blue, alpha]
 ```
 
+### Circle
+
+Draws the frequencies in a circle with different variants. The config looks as follows:
+
+```toml
+[[components]]
+[components.Circle]
+# Set the radius of the circle
+radius = 0.1
+
+# Rotate the circle (in Degrees).
+#
+# - `0.0`: Bass is on the right
+# - `90.0`: Bass is at the bottom
+# - etc.
+rotation = 90.0
+
+[components.Circle.audio_conf]
+# Set the amount of "spikes"/"bars" for each half of the circle.
+amount_bars = 30
+
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "OutExponential"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
+sensitivity = 0.15
+
+# Set the frequency range (in Hz) which it should visualize.
+freq_range = { start = 50, end = 10000 }
+```
+
+#### Circle Variant - Graph
+
+![Example image](./images/circle_graph_color.png)
+
+Renders the frequencies in a "continuous" graph:
+
+```toml
+[components.Circle.variant.Graph]
+# Set how far the spikes should go out at most.
+# The higher the value, the further away are the spikes of the center of the circle.
+spike_sensitivity = 0.2
+
+# Set the color of the circle.
+# Each value must be within the range 0-255
+# [red, green, blue, alpha]
+color = [255, 255, 255, 255]
+```
+
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
