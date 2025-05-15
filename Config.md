@@ -392,6 +392,59 @@ spike_sensitivity = 0.2
 color = [255, 255, 255, 255]
 ```
 
+### Radial
+
+Display the bars in a circle:
+
+```toml
+[[components]]
+[components.Radial]
+
+# Rotate the radial (in degrees).
+# Positive rotation is counter-clockwise. Negative clockwise.
+init_rotation = 90.0
+
+# Radius of the radial circle.
+circle_radius = 0.2
+
+# How far the bars should jump out.
+# The smaller the value the less further away are the bars "jumping".
+bar_height_sensitivity = 1.0
+
+# Set the width of the bars.
+bar_width = 0.01
+
+[components.Radial.audio_conf]
+# set the amount of bars
+amount_bars = 60
+
+# Set the ease behaviour of the audio changes.
+# You can get an overview here: https://easings.net/
+easing = "OutExponential"
+
+# Including to the easing method, you can set the sensitivity on how fast the
+# audio should react at most (should be within the range [0, 1]).
+# The lower the value, the less sensitive it should be.
+sensitivity = 0.1
+
+# Set the frequency range (in Hz) which it should visualize.
+freq_range = { start = 50, end = 10000 }
+```
+
+Choose a variant to color the bars:
+
+#### Radial - Color variant
+
+![Example image](./images/radial_color_variant.png)
+
+Set the color of the bars:
+
+```toml
+[components.Radial.variant]
+# each value must be within the range 0-255
+Color = [0, 255, 0, 255] # [red, green, blue, alpha]
+```
+
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
