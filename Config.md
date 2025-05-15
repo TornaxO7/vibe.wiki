@@ -286,6 +286,9 @@ The config looks as follows:
 #   - `0.25` means 25% of your full monitor height will be used for the bars
 max_height = 0.5
 
+# The smaller this value is, the less blurry it will appear at its edge.
+smoothness = 0.01
+
 [components.Graph.audio_conf]
 # Set the ease behaviour of the audio changes.
 # You can get an overview here: https://easings.net/
