@@ -71,6 +71,30 @@ The general config looks as follows:
 #   - `0.25` means 25% of your full monitor height will be used for the bars
 max_height = 0.75
 
+# Set where the bars should be placed.
+# Can be one of the following values:
+#
+#     Bottom, Right, Left, Top, Custom
+#
+# You can uncomment the lines after the `==` to use a custom placement instead
+placement = "Bottom"
+# ==
+# [components.Bars.placement.Custom]
+# # Set the position of the bottom left corner.
+# # Each value should be within the range `[0, 1]`. For example:
+# #  - `[0.0, 0.0]` means the bottom left corner of your screen
+# #  - `[0.0, 1.0]` means the top left corner of your screnn
+# bottom_left_corner = [0.0, 0.0]
+# #
+# # Set the area width on how many space the bars should occupy.
+# # This value should be in the range [0, 1]. Examples:
+# #   - `1.0` means that it should use the full screen width
+# #   - `0.5` means that it should use half of the screen width
+# width_factor = 1.0
+# #
+# # Rotate the bars with the given degree.
+# rotation = 0.0
+
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
 amount_bars = 60
@@ -291,6 +315,9 @@ max_height = 0.5
 # The smaller this value is, the less blurry it will appear at its edge.
 smoothness = 0.01
 
+# Set the placement of the graph on your screen. Possible values are: ["Top", "Bottom", "Right", "Left"]
+placement = "Bottom"
+
 [components.Graph.audio_conf]
 # Set the ease behaviour of the audio changes.
 # You can get an overview here: https://easings.net/
@@ -361,6 +388,14 @@ radius = 0.1
 # - `90.0`: Bass is at the bottom
 # - etc.
 rotation = 90.0
+
+# Set the center coordinates of the circle.
+# This array must contain 2 values where each is within the range [0, 1].
+# Example values:
+#  - [0.0, 0.0]: Center is at the top left corner
+#  - [1.0, 1.0]: Center is at the bottom right corner
+#  - [0.5, 0.5]: Center is at the half of your screen height and width (a.k.a. in the middle of your screen)
+position = [0.5, 0.5]
 
 [components.Circle.audio_conf]
 # Set the amount of "spikes"/"bars" for each half of the circle.
