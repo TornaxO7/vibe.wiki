@@ -1,5 +1,7 @@
 Welcome to the config wiki page. This page should help to understand how to configure `vibe`.
 
+An example config with every component in it can be found [here](https://github.com/TornaxO7/vibe/blob/main/vibe/src/output/config/reference-config.toml).
+
 # General config file
 
 `~/.config/vibe/config.toml` contains the config `vibe` itself and has the following options:
