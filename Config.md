@@ -390,7 +390,7 @@ radius = 0.1
 rotation = 90.0
 
 # Set the center coordinates of the circle.
-# This array must contain 2 values where each is within the range [0, 1].
+# This array must contain 2 values where each value is within the range [0, 1].
 # Example values:
 #  - [0.0, 0.0]: Center is at the top left corner
 #  - [1.0, 1.0]: Center is at the bottom right corner
@@ -453,6 +453,14 @@ bar_height_sensitivity = 1.0
 
 # Set the width of the bars.
 bar_width = 0.01
+
+# Set the center coordinates of the circle.
+# This array must contain 2 values where each value is within the range [0, 1].
+# Example values:
+#  - [0.0, 0.0]: Center is at the top left corner of your screen
+#  - [1.0, 1.0]: Center is at the bottom right corner of your screen
+#  - [0.5, 0.5]: Center is at the half of your screen height and width (a.k.a. in the middle of your screen)
+position = [0.5, 0.5]
 
 [components.Radial.audio_conf]
 # set the amount of bars
