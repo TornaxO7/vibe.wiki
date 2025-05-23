@@ -82,8 +82,9 @@ placement = "Bottom"
 # [components.Bars.placement.Custom]
 # # Set the position of the bottom left corner.
 # # Each value should be within the range `[0, 1]`. For example:
-# #  - `[0.0, 0.0]` means the bottom left corner of your screen
-# #  - `[0.0, 1.0]` means the top left corner of your screnn
+# #  - `[0.0, 0.0]` means the top left corner of your screen
+# #  - `[0.0, 1.0]` means the bottom left corner of your screnn
+# #  - `[1.0, 1.0]` means the bottom right corner of your screen
 # bottom_left_corner = [0.0, 0.0]
 # #
 # # Set the area width on how many space the bars should occupy.
