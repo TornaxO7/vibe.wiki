@@ -22,6 +22,15 @@ backend = "VULKAN"
 # # You can pass the name of your gpu explicitely by setting its name.
 # # Just uncomment the line below, `vibe` will throw an error and list you all available devices it can find. Copy+paste then the device name you'd like to ues for `vibe`.
 # gpu_name = "<your gpu>"
+
+[audio_config]
+# # (optional)
+# # You can set the audio (output) device which `vibe` should listen to process them (like your current playing song or your microphone).
+# # Invoke `vibe` with the `--show-output-devices` cli argument and it will give you a list of devices which you can choose from.
+# # Pick the desired output and replace the text with the brackets below with your picked device.
+# #
+# # If this field omitted `vibe` will try to use your default audio output device.
+# output_device_name = "<your output device name>"
 ```
 
 # Output config file format
