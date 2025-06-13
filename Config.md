@@ -105,6 +105,19 @@ placement = "Bottom"
 # # Rotate the bars with the given degree.
 # rotation = 0.0
 
+# Set the format of the bars.
+# For example:
+#   If you want the bars to be mirrored in the middle and in the middle of the screen
+#   the bass should be shown, then you'd choose `TrebleBassTreble` which means:
+#   "From left to right: Treble bars, bass bars and then again treble bars".
+#
+# Can be one of the following values:
+#   - BassTreble
+#   - TrebleBass
+#   - TrebleBassTreble
+#   - BassTrebleBass
+format = "BassTreble"
+
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
 amount_bars = 60
