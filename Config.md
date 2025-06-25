@@ -39,14 +39,6 @@ backend = "VULKAN"
 
 Each output (monitor) has its own config file which can you find in `~/.config/vibe/output_configs/<output-name>.toml`.
 
-### Hot-reloading / Tinkering
-
-You can enable hot-reloading for _one_ output-config by just adding the name of the output you'd like to tinker/hot-reload as an argument to `vibe`.
-
-#### Example
-
-I have `~/.config/vibe/output_configs/HDMI-A-1.toml` on my machine so I just invoke `vibe HDMI-A-1` and a window will pop-up with hot-reloading.
-
 ### Format
 
 Each output-config has the following structure:
@@ -56,8 +48,20 @@ Each output-config has the following structure:
 enable = true
 
 # now add as many components/shaders as you want. They will be rendered sequentially.
-# See below for a list of components which you can copy+paste and tweak afterwards
+# See below in the `Components` section for a list of components which you can copy+paste and tweak afterwards
 ```
+
+---
+
+### Hot-reloading / Tinkering
+
+You can enable hot-reloading for _one_ output-config by just adding the name of the output you'd like to tinker/hot-reload as an argument to `vibe`.
+
+#### Example
+
+I have `~/.config/vibe/output_configs/HDMI-A-1.toml` on my machine so I just invoke `vibe HDMI-A-1` and a window will pop-up with hot-reloading.
+
+---
 
 ## Components
 
