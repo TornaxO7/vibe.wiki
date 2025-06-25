@@ -150,7 +150,7 @@ Give each bar a solid color:
 ```toml
 [components.Bars.variant]
 # each value must be within the range 0-255
-Color = [0, 255, 255, 255] # [red, green, blue, alpha]
+Color = [0, 0, 255, 255] # [red, green, blue, alpha]
 ```
 
 #### Bars variation - Presence gradient
