@@ -328,6 +328,8 @@ zoom_factor = 5.0
 
 ### Graph
 
+Basically a continuous version of the `Bars` component.
+
 The config looks as follows:
 
 ```toml
