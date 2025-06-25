@@ -1,7 +1,5 @@
 Welcome to the config wiki page. This page should help to understand how to configure `vibe`.
 
-An example config with every component in it can be found [here](https://github.com/TornaxO7/vibe/blob/main/vibe/src/output/config/reference-config.toml).
-
 # General config file
 
 `~/.config/vibe/config.toml` contains the config `vibe` itself and has the following options:
@@ -50,6 +48,8 @@ enable = true
 # now add as many components/shaders as you want. They will be rendered sequentially.
 # See below in the `Components` section for a list of components which you can copy+paste and tweak afterwards
 ```
+
+An example config with every component can be found [here](https://github.com/TornaxO7/vibe/blob/main/vibe/src/output/config/reference-config.toml).
 
 ---
 
