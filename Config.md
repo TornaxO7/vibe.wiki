@@ -126,14 +126,9 @@ format = "BassTreble"
 [components.Bars.audio_conf]
 amount_bars = 60
 
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.1
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
 freq_range = { start = 50, end = 10000 }
@@ -230,14 +225,9 @@ The config looks as follows:
 [components.FragmentCanvas.audio_conf]
 amount_bars = 60
 
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.1
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
 freq_range = { start = 50, end = 10000 }
@@ -300,14 +290,9 @@ base_color = [0, 122, 122]
 movement_speed = 0.009999999776482582
 
 [components.Aurodio.audio_conf]
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.1
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # You can add any amount of those `[[components.Aurodio.layers]]`.
 # Each one will be used to render one layer of those glowing lines.
@@ -348,14 +333,9 @@ smoothness = 0.01
 placement = "Bottom"
 
 [components.Graph.audio_conf]
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.1
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
 freq_range = {start = 50, end = 5000}
@@ -430,14 +410,9 @@ position = [0.5, 0.5]
 # Set the amount of "spikes"/"bars" for each half of the circle.
 amount_bars = 30
 
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.15
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
 freq_range = { start = 50, end = 10000 }
@@ -495,14 +470,9 @@ position = [0.5, 0.5]
 # set the amount of bars
 amount_bars = 60
 
-# Set the ease behaviour of the audio changes.
-# You can get an overview here: https://easings.net/
-easing = "OutExponential"
-
-# Including to the easing method, you can set the sensitivity on how fast the
-# audio should react at most (should be within the range [0, 1]).
-# The lower the value, the less sensitive it should be.
-sensitivity = 0.1
+# Set how fast the bars should adjust to the new height.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
 freq_range = { start = 50, end = 10000 }
