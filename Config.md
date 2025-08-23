@@ -492,6 +492,47 @@ Set the color of the bars:
 Color = [0, 255, 0, 255] # [red, green, blue, alpha]
 ```
 
+### Chessy
+
+Place a bunch of things in a grid like structure where each cell gets randomly assigned to
+an audio bar as from the `Bars` component.
+
+Example with the `Heart` pattern:
+
+![Example image](./images/chessy_heart.png)
+
+```toml
+[[components]]
+[components.Chessy]
+# Set how fast the canvas should move. The smaller the value, the slower the canvas moves.
+movement_speed = 0.1
+
+# Set which pattern each cell from the grid should display. Can be one of the following values:
+#
+#   "Box", "Circle", "Heart"
+#
+pattern = "Heart"
+
+# Decide how "far away" you'd like to zoom out of the grid.
+# The higher the value, the more cells you'll see.
+zoom_factor = 5.0
+
+[components.Chessy.audio_conf]
+# Note: I know the name is bad but I couldn't really make up a new name. If you have one: Feel free to create an issue.
+#
+# Explanation: If it's set to `10` for example, then each cell can choose exactly one from at most 10 different audio frequency ranges.
+#              Basically: Imagine you'd use the `Bars` component and set it to `10` bars. Now, if you're a cell you have to choose one
+#                         you'd like to represent out of those `10` bars.
+amount_bars = 10
+
+# Set how fast each cell should adjust to the frequency.
+# The higher the value, the faster they are adjusting to the new heights.
+sensitivity = 5.0
+
+# Set the frequency range (in Hz) which it should visualize.
+freq_range = { start = 50, end = 10000 }
+```
+
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
