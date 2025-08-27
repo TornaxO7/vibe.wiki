@@ -492,6 +492,19 @@ Set the color of the bars:
 Color = [0, 255, 0, 255] # [red, green, blue, alpha]
 ```
 
+#### Radial - Height gradient variant
+
+![Example image](./images/radial_height_gradient_variant.png)
+
+Set the color for the inner and outer part of the bars:
+
+```toml
+[components.Radial.variant.HeightGradient]
+# each value must be within the range 0-255
+inner = [255, 0, 0, 255] # [red, green, blue, alpha]
+outer = [255, 255, 255, 255] # [red, green, blue, alpha]
+```
+
 ### Chessy
 
 Place a bunch of things in a grid like structure where each cell gets randomly assigned to
