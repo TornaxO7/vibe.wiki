@@ -329,8 +329,27 @@ max_height = 0.5
 # The smaller this value is, the less blurry it will appear at its edge.
 smoothness = 0.01
 
-# Set the placement of the graph on your screen. Possible values are: ["Top", "Bottom", "Right", "Left"]
+# Set the placement of the graph on your screen.
+# Can be one of the following values:
+#
+#     Bottom, Right, Left, Top, Custom
+#
+# You can uncomment the lines after the `==` to use a custom placement instead
 placement = "Bottom"
+# ==
+# [components.Graph.placement.Custom]
+# # Assuming from the `Top` placement: Set the top left origin position.
+# # Each value should be within the range `[0, 1]`. For example:
+# #  - `[0.0, 0.0]` means the top left corner of your screen
+# #  - `[0.0, 1.0]` means the bottom left corner of your screnn
+# #  - `[1.0, 1.0]` means the bottom right corner of your screen
+# offset = [0.0, 0.0]
+# #
+# # Set the width of the graph in pixels.
+# width = 512
+# #
+# # Rotate the bars with the given degree.
+# rotation = 90.0
 
 [components.Graph.audio_conf]
 # Set how fast the bars should adjust to the new height.
