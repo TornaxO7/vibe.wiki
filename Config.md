@@ -485,6 +485,19 @@ bar_width = 0.01
 #  - [0.5, 0.5]: Center is at the half of your screen height and width (a.k.a. in the middle of your screen)
 position = [0.5, 0.5]
 
+# Set the format of the radial component.
+# For example:
+#   Assuming you have the initial rotation of the radial set to 90 degrees and you want the
+#   bass to be at the top of the circle while the treble should be at the left *and* right,
+#   then you'd choose `TrebleBassTreble`.
+#
+# Can be one of the following values:
+#   - BassTreble
+#   - TrebleBass
+#   - TrebleBassTreble
+#   - BassTrebleBass
+format = "TrebleBassTreble"
+
 [components.Radial.audio_conf]
 # set the amount of bars
 amount_bars = 60
