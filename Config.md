@@ -326,8 +326,18 @@ The config looks as follows:
 #   - `0.25` means 25% of your full monitor height will be used for the bars
 max_height = 0.5
 
-# The smaller this value is, the less blurry it will appear at its edge.
-smoothness = 0.01
+# Set the format of the graph.
+# For example:
+#   If you want the graph to be mirrored in the middle and in the middle of the screen
+#   the bass should be shown, then you'd choose `TrebleBassTreble` which means:
+#   "From left to right: Treble graph, bass graph and then again treble graph".
+#
+# Can be one of the following values:
+#   - BassTreble
+#   - TrebleBass
+#   - TrebleBassTreble
+#   - BassTrebleBass
+format = "TrebleBassTreble"
 
 # Set the placement of the graph on your screen.
 # Can be one of the following values:
@@ -345,8 +355,8 @@ placement = "Bottom"
 # #  - `[1.0, 1.0]` means the bottom right corner of your screen
 # offset = [0.0, 0.0]
 # #
-# # Set the width of the graph in pixels.
-# width = 512
+# # Set the amount of bars of the graph (aka its width).
+# amount_bars = 512
 # #
 # # Rotate the bars with the given degree.
 # rotation = 90.0
