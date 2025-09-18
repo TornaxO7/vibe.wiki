@@ -122,6 +122,12 @@ placement = "Bottom"
 #   - BassTrebleBass
 format = "BassTreble"
 
+# If set to `true`, the bar will also jump "down", otherwise not.
+# See https://github.com/TornaxO7/vibe/pull/178 for an example.
+#
+# Note: This might be only worth if you place the bars in the middle of your screen.
+height_mirrored = false
+
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
 amount_bars = 60
