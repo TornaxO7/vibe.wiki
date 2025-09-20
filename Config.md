@@ -154,6 +154,32 @@ Give each bar a solid color:
 Color = [0, 0, 255, 255] # [red, green, blue, alpha]
 ```
 
+#### Bars variation - Horizontal gradient
+
+![Example image](./images/bars-horizontal-gradient.png)
+
+Give a horizontal gradient for your bars:
+
+```toml
+[components.Bars.variant.HorizontalGradient]
+# each value must be within the range 0-255
+left = [0, 0, 255, 255] # [red, green, blue, alpha]
+right = [255, 0, 0, 255] # [red, green, blue, alpha]
+```
+
+#### Bars variation - Vertical gradient
+
+![Example image](./images/bars-vertical-gradient.png)
+
+Give a vertical gradient for your bars:
+
+```toml
+[components.Bars.variant.VerticalGradient]
+# each value must be within the range 0-255
+top = [255, 0, 0, 255] # [red, green, blue, alpha]
+bottom = [0, 0, 255, 255] # [red, green, blue, alpha]
+```
+
 #### Bars variation - Presence gradient
 
 ![Example image](./images/bars_with_presence_gradient.png)
