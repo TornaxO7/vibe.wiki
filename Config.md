@@ -100,11 +100,8 @@ placement = "Bottom"
 # #  - `[1.0, 1.0]` means the bottom right corner of your screen
 # bottom_left_corner = [0.0, 0.0]
 # #
-# # Set the area width on how many space the bars should occupy.
-# # This value should be in the range [0, 1]. Examples:
-# #   - `1.0` means that it should use the full screen width
-# #   - `0.5` means that it should use half of the screen width
-# width_factor = 1.0
+# # Set the width of the component in pixels.
+# width = 400
 # #
 # # Rotate the bars with the given degree.
 # rotation = 0.0
