@@ -594,6 +594,66 @@ sensitivity = 5.0
 freq_range = { start = 50, end = 10000 }
 ```
 
+### Encrusting wallpaper
+
+This kind of components adds some effects to the wallpaper which you give to it.
+
+#### Pulse edges
+
+`vibe` will try to detect some edges of your wallpaper and let them pulse to the given frequency range:
+
+Click [here](https://github.com/TornaxO7/vibe/pull/188#issuecomment-3368479143) for some examples.
+
+```toml
+[[components]]
+[components.WallpaperPulseEdges]
+# The path to the wallpaper.
+# Note: The smaller the file is, the less:
+#  - time `vibe` will need to detect the edges of your wallpaper (since it needs to check for less pixels)
+#  - power hungry `vibe` will be while rendering
+wallpaper_path = "/path/to/your/wallpaper"
+
+# Value range: 0 <= low <= high <= 1.0
+# Values will get clamped if they are outside the range.
+#
+# Explanation:
+# After applying the edge detection to each pixel, each pixel will be within the range [0 (not edge), 1 (is edge)].
+# Since there's possibly a lot of noise, you'll be able to tweak the thresholds where vibe will say:
+#  - "Ok, this is an edge"                 (= <pixel value> is greater than `thresholds.high`)
+#  - "Hm... maybe this is an edge."        (= <pixel value> is between `thresholds.high` and `thresholds.low`)"
+#  - "Nope, this is not part of an edge."  (= <pixel value> is smaller than `thresholds.low`)
+#
+# So:
+#   - If `vibe` is detecting not enough edges in your opinion:
+#     => Decrease `low` if you want to let more pixel get into the heuristic later if it should be part of an edge.
+#     => Decrease `high` if you want to definetely add more pixels as edges
+#   - If `vibe` is detecting too many edges in your opinion:
+#     => Increase `low` if you want to exclude more pixels to the heuristic later if it should be part of an edge.
+#     => Increase `high` if you want to definetely add more pixels as edges
+thresholds = { high = 0.7, low = 0.3 }
+
+# The general brightness of the wallpaper.
+# Should be within the range [0, 1].
+wallpaper_brightness = 0.2
+
+# Set the width of the glowing edges. The higher the value, the bigger their width.
+edge_width = 4.0
+
+# Decide how bright the pulsating edges should be.
+# The higher the value, the brighter they get.
+pulse_brightness = 4.0
+
+# `vibe` will apply a gaussian blur on the image to reduce the noise (if it has any).
+# You can tweak the parameters here if you want.
+gaussian_blur = { sigma = 1.0, kernel_size = 9 }
+
+[components.WallpaperPulseEdges.audio_conf]
+# set the audio sensitivity how fast the pulsing should adjust
+sensitivity = 4.0
+# The frequency range which should be used for the edges
+freq_range = { start = 100, end = 300 }
+```
+
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
