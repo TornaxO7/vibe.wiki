@@ -100,14 +100,17 @@ placement = "Bottom"
 # #  - `[1.0, 1.0]` means the bottom right corner of your screen
 # bottom_left_corner = [0.0, 0.0]
 # #
-# # Set the area width on how many space the bars should occupy.
-# # This value should be in the range [0, 1]. Examples:
-# #   - `1.0` means that it should use the full screen width
-# #   - `0.5` means that it should use half of the screen width
-# width_factor = 1.0
+# # Set the width of the component in pixels.
+# width = 400
 # #
 # # Rotate the bars with the given degree.
 # rotation = 0.0
+#
+# # If set to `true`, the bar will also jump "down", otherwise not.
+# # See https://github.com/TornaxO7/vibe/pull/178 for an example.
+# #
+# # Note: This might be only worth if you place the bars in the middle of your screen.
+# height_mirrored = false
 
 # Set the format of the bars.
 # For example:
@@ -121,12 +124,6 @@ placement = "Bottom"
 #   - TrebleBassTreble
 #   - BassTrebleBass
 format = "BassTreble"
-
-# If set to `true`, the bar will also jump "down", otherwise not.
-# See https://github.com/TornaxO7/vibe/pull/178 for an example.
-#
-# Note: This might be only worth if you place the bars in the middle of your screen.
-height_mirrored = false
 
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
@@ -152,6 +149,32 @@ Give each bar a solid color:
 [components.Bars.variant]
 # each value must be within the range 0-255
 Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+```
+
+#### Bars variation - Horizontal gradient
+
+![Example image](./images/bars-horizontal-gradient.png)
+
+Give a horizontal gradient for your bars:
+
+```toml
+[components.Bars.variant.HorizontalGradient]
+# each value must be within the range 0-255
+left = [0, 0, 255, 255] # [red, green, blue, alpha]
+right = [255, 0, 0, 255] # [red, green, blue, alpha]
+```
+
+#### Bars variation - Vertical gradient
+
+![Example image](./images/bars-vertical-gradient.png)
+
+Give a vertical gradient for your bars:
+
+```toml
+[components.Bars.variant.VerticalGradient]
+# each value must be within the range 0-255
+top = [255, 0, 0, 255] # [red, green, blue, alpha]
+bottom = [0, 0, 255, 255] # [red, green, blue, alpha]
 ```
 
 #### Bars variation - Presence gradient
