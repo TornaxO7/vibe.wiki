@@ -677,6 +677,48 @@ sensitivity = 4.0
 freq_range = { start = 100, end = 300 }
 ```
 
+#### Light sources
+
+Add some light sources which are pulsing to your music!
+
+![demo](./images/light-sources-demo.mp4)
+
+- Music: https://www.youtube.com/watch?v=EdvyBtZhVKM
+- Wallpaper (I don't know the original author or what the original source is...): https://wallspic.com/de/image/155038-tefl_jobs_in_japan-japan-job-die_japanische_sprache-sprachkenntnisse
+
+```toml
+[[components]]
+[components.WallpaperLightSources]
+# The path to your wallpaper
+wallpaper_path = "/path/to/wallpaper"
+
+# Add the light sources to your wallpaper.
+# Each light source has the following information:
+# - `center`: the center coordinate of the light source:
+#   - `[0.0, 0.0]`: top left corner
+#   - `[1.0, 0.0]`: top right corner
+#   - `[0.0, 1.0]`: bottom left corner
+#   - `[1.0, 1.0]`: bottom right corner
+# - `radius`: set how far the light should go
+sources = [{center = [0.275, 0.35], radius = 2.0}, {center = [0.48,0.16], radius = 0.2}]
+
+# - if `true` each light source will listen to the same `audio_conf` setting
+# - if `false` the frequency range from `freq_range` will be distributed (like for bars) to each light source
+uniform_pulse = true
+
+# if you want to see where the centers of the light sources are, like when you're setting this up for the first time,
+# set this to `true`
+debug_sources = false
+
+[components.WallpaperLightSources.audio_conf]
+# the frequency range which should be used for the edges.
+# Those numbers should be the bass if I'm not mistaken.
+freq_range = { start = 150, end = 250 }
+
+# set the audio sensitivity how fast the pulsing should adjust
+sensitivity = 8.0
+```
+
 [shadertoy]: https://www.shadertoy.com/
 [glava]: https://github.com/jarcode-foss/glava
 [cava]: https://github.com/karlstav/cava
