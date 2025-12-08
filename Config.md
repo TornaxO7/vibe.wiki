@@ -702,7 +702,7 @@ freq_range = { start = 100, end = 300 }
 
 Add some light sources which are pulsing to your music!
 
-![demo](./images/light-sources-demo.mp4)
+https://github.com/user-attachments/assets/4c44a562-7786-4fa4-8d5c-028f9395a1de
 
 - Music: https://www.youtube.com/watch?v=EdvyBtZhVKM
 - Wallpaper (I don't know the original author or what the original source is...): https://wallspic.com/de/image/155038-tefl_jobs_in_japan-japan-job-die_japanische_sprache-sprachkenntnisse
