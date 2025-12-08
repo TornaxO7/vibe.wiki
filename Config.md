@@ -21,14 +21,35 @@ backend = "VULKAN"
 # # Just uncomment the line below, `vibe` will throw an error and list you all available devices it can find. Copy+paste then the device name you'd like to ues for `vibe`.
 # gpu_name = "<your gpu>"
 
-[audio_config]
-# # (optional)
+# (optional)
+# [audio_config]
 # # You can set the audio (output) device which `vibe` should listen to process them (like your current playing song or your microphone).
 # # Invoke `vibe` with the `--show-output-devices` cli argument and it will give you a list of devices which you can choose from.
 # # Pick the desired output and replace the text with the brackets below with your picked device.
 # #
 # # If this field omitted `vibe` will try to use your default audio output device.
 # output_device_name = "<your output device name>"
+
+# # (optional)
+# # [default_component.<component>]
+# # Here you can set the default component which should be used if a new output device has been plugged in your device.
+# # For example if you plugged in a new monitor.
+# # Here's an example which you can simply uncomment:
+# # ---
+# [default_component.FragmentCanvas.audio_conf]
+# amount_bars = 60
+# sensitivity = 2.0
+# freq_range = { start = 50, end = 10000 }
+# [default_component.FragmentCanvas.fragment_code]
+# language = "Wgsl"
+# code = """
+# @fragment
+# fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+#     // create a red screen
+#     var color = vec3(1., 0., 0.);
+#     return vec4<f32>(color, 1.);
+# }
+# """
 ```
 
 # Output config file format
