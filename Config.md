@@ -271,6 +271,13 @@ The config looks as follows:
 
 ```toml
 [[components]]
+
+# [components.FragmentCanvas.texture]
+# # (optional)
+# # Add a path to an image which will be loaded as a texture in the shader to use it.
+# # Take a look into the respective preamble of the shader language  you'd like to use (read further) to see a usage example.
+# path = "/path/to/an/image/file.png"
+
 # Set the length of the `freqs` buffer (aka. the amount of bars)
 [components.FragmentCanvas.audio_conf]
 amount_bars = 60
