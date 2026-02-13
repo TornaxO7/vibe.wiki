@@ -39,7 +39,7 @@ backend = "VULKAN"
 # [default_component.FragmentCanvas.audio_conf]
 # amount_bars = 60
 # sensitivity = 2.0
-# freq_range.Custom = { start = 50, end = 10000 }
+# freq_range.Custom = { start = 50, end = 5000 }
 # [default_component.FragmentCanvas.fragment_code]
 # language = "Wgsl"
 # code = """
@@ -159,7 +159,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 In addition to the config above, you have to pick one `Bars variation`:
@@ -295,7 +295,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Fragment code
@@ -369,7 +369,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 # decide how far out you'd like to zoom for the layer. The highe trhe value, the more "cells"
 # you are going to see
 zoom_factor = 5.0
@@ -440,7 +440,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 In addition to the config above, you have to pick one `Graph variant`.
@@ -521,7 +521,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Circle Variant - Graph
@@ -598,7 +598,7 @@ sensitivity = 2.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 Choose a variant to color the bars:
@@ -670,7 +670,7 @@ sensitivity = 5.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 ### Encrusting wallpaper
@@ -734,7 +734,7 @@ sensitivity = 4.0
 # freq_range = "Bass"
 # freq_range = "Mid"
 # freq_range = "Treble"
-freq_range.Custom = { start = 50, end = 10000 }
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Light sources
@@ -775,7 +775,7 @@ debug_sources = false
 # There are also presets:
 # freq_range = "Mid"
 # freq_range = "Treble"
-# freq_range = { start = 10, end = 10000 }
+# freq_range.Custom = { start = 500, end = 5000 }
 freq_range = "Bass"
 
 # set the audio sensitivity how fast the pulsing should adjust

@@ -39,7 +39,7 @@ backend = "VULKAN"
 # [default_component.FragmentCanvas.audio_conf]
 # amount_bars = 60
 # sensitivity = 2.0
-# freq_range = { start = 50, end = 10000 }
+# freq_range = { start = 500, end = 5000 }
 # [default_component.FragmentCanvas.fragment_code]
 # language = "Wgsl"
 # code = """
@@ -155,7 +155,7 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 50, end = 10000 }
+freq_range = { start = 500, end = 5000 }
 ```
 
 In addition to the config above, you have to pick one `Bars variation`:
@@ -240,7 +240,7 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 50, end = 10000 }
+freq_range = { start = 500, end = 5000 }
 ```
 
 #### Fragment code
@@ -377,7 +377,7 @@ placement = "Bottom"
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = {start = 50, end = 5000}
+freq_range = {start = 500, end = 5000}
 ```
 
 In addition to the config above, you have to pick one `Graph variant`.
@@ -454,7 +454,7 @@ amount_bars = 30
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 50, end = 10000 }
+freq_range = { start = 500, end = 5000 }
 ```
 
 #### Circle Variant - Graph
@@ -527,7 +527,7 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 50, end = 10000 }
+freq_range = { start = 500, end = 5000 }
 ```
 
 Choose a variant to color the bars:
@@ -595,7 +595,7 @@ amount_bars = 10
 sensitivity = 5.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 50, end = 10000 }
+freq_range = { start = 500, end = 5000 }
 ```
 
 ### Encrusting wallpaper
