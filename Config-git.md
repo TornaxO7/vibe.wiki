@@ -172,9 +172,11 @@ Give each bar a solid color:
 
 ```toml
 [components.Bars.variant]
-# each value must be within the range 0-255
-Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Horizontal gradient
 
@@ -184,10 +186,12 @@ Give a horizontal gradient for your bars:
 
 ```toml
 [components.Bars.variant.HorizontalGradient]
-# each value must be within the range 0-255
-left = [0, 0, 255, 255] # [red, green, blue, alpha]
-right = [255, 0, 0, 255] # [red, green, blue, alpha]
+# format: RGBA
+left = "#0000FFFF"
+right = "#FF0000FF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Vertical gradient
 
@@ -197,10 +201,12 @@ Give a vertical gradient for your bars:
 
 ```toml
 [components.Bars.variant.VerticalGradient]
-# each value must be within the range 0-255
-top = [255, 0, 0, 255] # [red, green, blue, alpha]
-bottom = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+top = "#FF0000FF"
+bottom = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Presence gradient
 
@@ -211,10 +217,12 @@ The higher the bar is, the more it will use `high_presence` instead.
 
 ```toml
 [components.Bars.variant.PresenceGradient]
-# each value must be within the range 0-255
-high_presence = [0, 255, 255, 255] # [red, green, blue, alpha]
-low_presence = [13, 0, 82, 255]  # [red, green, blue, alpha]
+# format: RGBA
+high_presence = "#00FFFFFF"
+low_presence = "#0d0052"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - FragmentCode
 
@@ -349,8 +357,9 @@ The config looks as follows:
 ```toml
 [[components]]
 [components.Aurodio]
-# rgb colors. Each values has to be within the range [0, 255].
-base_color = [0, 122, 122]
+# format: RGB
+# See the `Color` section in this wiki for more information.
+base_color = "#008080" # teal
 # set the speed on how the whole canvas moves. The higher your value, the faster it moves.
 movement_speed = 0.009999999776482582
 
@@ -453,9 +462,11 @@ Give the graph just a single color:
 
 ```toml
 [components.Graph.variant]
-# each value must be within the range 0-255
-Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Graph variant - Horizontal gradient
 
@@ -465,10 +476,12 @@ Create a horizontal color gradient:
 
 ```toml
 [components.Graph.variant.HorizontalGradient]
-# each value must be within the range 0-255
-left = [255, 0, 0, 255] # [red, green, blue, alpha]
-right = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+left = "#FF0000FF"
+right = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Graph variant - Vertical gradient
 
@@ -478,10 +491,12 @@ Create a vertical color gradient:
 
 ```toml
 [components.Graph.variant.VerticalGradient]
-# each value must be within the range 0-255
-top = [3, 185, 191, 255] # [red, green, blue, alpha]
-bottom = [2, 111, 114, 255] # [red, green, blue, alpha]
+# format: RGBA
+top = "#03b9bf"
+bottom = "#026f72"
 ```
+
+See [here](#color) for more information about the color setting.
 
 ### Circle
 
@@ -537,10 +552,12 @@ Renders the frequencies in a "continuous" graph:
 spike_sensitivity = 0.2
 
 # Set the color of the circle.
-# Each value must be within the range 0-255
-# [red, green, blue, alpha]
-color = [255, 255, 255, 255]
+# format: RGBA
+color = "#FFFFFFFF"
 ```
+
+See [here](#color) for more information about the color setting.
+
 
 ### Radial
 
@@ -611,9 +628,11 @@ Set the color of the bars:
 
 ```toml
 [components.Radial.variant]
-# each value must be within the range 0-255
-Color = [0, 255, 0, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#00FF00FF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Radial - Height gradient variant
 
@@ -623,10 +642,12 @@ Set the color for the inner and outer part of the bars:
 
 ```toml
 [components.Radial.variant.HeightGradient]
-# each value must be within the range 0-255
-inner = [255, 0, 0, 255] # [red, green, blue, alpha]
-outer = [255, 255, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+inner = "#FF0000FF"
+outer = "#ffffffff"
 ```
+
+See [here](#color) for more information about the color setting.
 
 ### Chessy
 
@@ -780,6 +801,32 @@ freq_range = "Bass"
 
 # set the audio sensitivity how fast the pulsing should adjust
 sensitivity = 8.0
+```
+
+# Fields
+Here are description about some fields to avoid duplicated descriptions in the examples.
+
+## Color
+
+```toml
+# -- RGB example --
+# format: "#RRGGBB"
+
+Color = "#FF0000" # red
+
+# -- RGBA example --
+# format: "#RRGGBBAA"
+Color = "#00FF00FF" # green
+Color = "#00FF00AA" # a little transparent green
+
+# -- Environment variables --
+# Set the color in an environment variable.
+# The value of the environment variable must match with one of the other
+# formats (RGB or RGBA).
+
+# Example:
+# Start `vibe` with `MY_COLOR="#FF0000FF" vibe` (RGBA format)
+Color = "$MY_COLOR" # will become `Color = "#FF0000FF"` for `vibe`
 ```
 
 [shadertoy]: https://www.shadertoy.com/
