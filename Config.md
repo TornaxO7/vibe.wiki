@@ -39,7 +39,7 @@ backend = "VULKAN"
 # [default_component.FragmentCanvas.audio_conf]
 # amount_bars = 60
 # sensitivity = 2.0
-# freq_range = { start = 500, end = 5000 }
+# freq_range.Custom = { start = 50, end = 5000 }
 # [default_component.FragmentCanvas.fragment_code]
 # language = "Wgsl"
 # code = """
@@ -146,6 +146,14 @@ placement = "Bottom"
 #   - BassTrebleBass
 format = "BassTreble"
 
+# # (optional)
+# # Add a border to the bars.
+# # - `color`:
+# #   - format: RGBA.
+# #   - See the `Color` section in this wiki for more information.
+# # - `width`: The higher it is, the bigger border becomes. Just play around the given number.
+# border = { width = 0.1, color = "#FF0000FF"}
+
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
 amount_bars = 60
@@ -155,7 +163,11 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 500, end = 5000 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 In addition to the config above, you have to pick one `Bars variation`:
@@ -168,9 +180,11 @@ Give each bar a solid color:
 
 ```toml
 [components.Bars.variant]
-# each value must be within the range 0-255
-Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Horizontal gradient
 
@@ -180,10 +194,12 @@ Give a horizontal gradient for your bars:
 
 ```toml
 [components.Bars.variant.HorizontalGradient]
-# each value must be within the range 0-255
-left = [0, 0, 255, 255] # [red, green, blue, alpha]
-right = [255, 0, 0, 255] # [red, green, blue, alpha]
+# format: RGBA
+left = "#0000FFFF"
+right = "#FF0000FF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Vertical gradient
 
@@ -193,10 +209,12 @@ Give a vertical gradient for your bars:
 
 ```toml
 [components.Bars.variant.VerticalGradient]
-# each value must be within the range 0-255
-top = [255, 0, 0, 255] # [red, green, blue, alpha]
-bottom = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+top = "#FF0000FF"
+bottom = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Bars variation - Presence gradient
 
@@ -207,9 +225,58 @@ The higher the bar is, the more it will use `high_presence` instead.
 
 ```toml
 [components.Bars.variant.PresenceGradient]
-# each value must be within the range 0-255
-high_presence = [0, 255, 255, 255] # [red, green, blue, alpha]
-low_presence = [13, 0, 82, 255]  # [red, green, blue, alpha]
+# format: RGBA
+high_presence = "#00FFFFFF"
+low_presence = "#0d0052"
+```
+
+See [here](#color) for more information about the color setting.
+
+#### Bars variation - FragmentCode
+
+![Example image](./images/bars_with_fragment_code.png)
+
+This is for people who would like to decorate the bars by writing the fragment shader on their own :D
+You can write the fragment shader in `wgsl` or `glsl`.
+There are some variables which you can access:
+
+- `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.wgsl
+- `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.glsl
+
+##### `wgsl` example
+
+```toml
+[components.Bars.variant.FragmentCode]
+language = "Wgsl"
+
+path = "/tmp/fragment_code.wgsl"
+# or inline the code directly:
+# code = """
+# @fragment
+# fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+#     let color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
+#     let alpha = 1. - (pos.y / iResolution.y);
+#
+#     return vec4<f32>(color, alpha);
+# }
+# """
+```
+
+##### `glsl` example
+
+```toml
+[components.Bars.variant.FragmentCode]
+language = "Glsl"
+path = "/tmp/fragment_code.glsl"
+# or inline the code directly:
+# code = """
+# void main() {
+#     vec3 col = sin(vec3(2., 4., 8.) * iTime * .25) * .2 + .6;
+#     float alpha = 1. - gl_FragCoord.y / iResolution.y;
+#
+#     fragColor = vec4(col, alpha);
+# }
+# """
 ```
 
 ### Fragment canvas
@@ -240,7 +307,11 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 500, end = 5000 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Fragment code
@@ -294,8 +365,9 @@ The config looks as follows:
 ```toml
 [[components]]
 [components.Aurodio]
-# rgb colors. Each values has to be within the range [0, 255].
-base_color = [0, 122, 122]
+# format: RGB
+# See the `Color` section in this wiki for more information.
+base_color = "#008080" # teal
 # set the speed on how the whole canvas moves. The higher your value, the faster it moves.
 movement_speed = 0.009999999776482582
 
@@ -310,7 +382,11 @@ sensitivity = 2.0
 # Note: Don't add too many since they will increase the computing power significantly for your gpu!
 [[components.Aurodio.layers]]
 # start and end frequency (in Hz) which the layer should "listen" to
-freq_range = { start = 50, end = 500 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 # decide how far out you'd like to zoom for the layer. The highe trhe value, the more "cells"
 # you are going to see
 zoom_factor = 5.0
@@ -349,6 +425,14 @@ max_height = 0.5
 #   - BassTrebleBass
 format = "TrebleBassTreble"
 
+# # (optional)
+# # Add a border to the bars.
+# # - `color`:
+# #   - format: RGBA.
+# #   - See the `Color` section in this wiki for more information.
+# # - `width`: The higher it is, the bigger border becomes. Just play around the given number.
+# border = { width = 0.1, color = "#FF0000FF"}
+
 # Set the placement of the graph on your screen.
 # Can be one of the following values:
 #
@@ -377,7 +461,11 @@ placement = "Bottom"
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = {start = 500, end = 5000}
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 In addition to the config above, you have to pick one `Graph variant`.
@@ -390,9 +478,11 @@ Give the graph just a single color:
 
 ```toml
 [components.Graph.variant]
-# each value must be within the range 0-255
-Color = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Graph variant - Horizontal gradient
 
@@ -402,10 +492,12 @@ Create a horizontal color gradient:
 
 ```toml
 [components.Graph.variant.HorizontalGradient]
-# each value must be within the range 0-255
-left = [255, 0, 0, 255] # [red, green, blue, alpha]
-right = [0, 0, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+left = "#FF0000FF"
+right = "#0000FFFF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Graph variant - Vertical gradient
 
@@ -415,10 +507,12 @@ Create a vertical color gradient:
 
 ```toml
 [components.Graph.variant.VerticalGradient]
-# each value must be within the range 0-255
-top = [3, 185, 191, 255] # [red, green, blue, alpha]
-bottom = [2, 111, 114, 255] # [red, green, blue, alpha]
+# format: RGBA
+top = "#03b9bf"
+bottom = "#026f72"
 ```
+
+See [here](#color) for more information about the color setting.
 
 ### Circle
 
@@ -454,7 +548,11 @@ amount_bars = 30
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 500, end = 5000 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Circle Variant - Graph
@@ -470,10 +568,12 @@ Renders the frequencies in a "continuous" graph:
 spike_sensitivity = 0.2
 
 # Set the color of the circle.
-# Each value must be within the range 0-255
-# [red, green, blue, alpha]
-color = [255, 255, 255, 255]
+# format: RGBA
+color = "#FFFFFFFF"
 ```
+
+See [here](#color) for more information about the color setting.
+
 
 ### Radial
 
@@ -527,7 +627,11 @@ amount_bars = 60
 sensitivity = 2.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 500, end = 5000 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 Choose a variant to color the bars:
@@ -540,9 +644,11 @@ Set the color of the bars:
 
 ```toml
 [components.Radial.variant]
-# each value must be within the range 0-255
-Color = [0, 255, 0, 255] # [red, green, blue, alpha]
+# format: RGBA
+Color = "#00FF00FF"
 ```
+
+See [here](#color) for more information about the color setting.
 
 #### Radial - Height gradient variant
 
@@ -552,10 +658,12 @@ Set the color for the inner and outer part of the bars:
 
 ```toml
 [components.Radial.variant.HeightGradient]
-# each value must be within the range 0-255
-inner = [255, 0, 0, 255] # [red, green, blue, alpha]
-outer = [255, 255, 255, 255] # [red, green, blue, alpha]
+# format: RGBA
+inner = "#FF0000FF"
+outer = "#ffffffff"
 ```
+
+See [here](#color) for more information about the color setting.
 
 ### Chessy
 
@@ -595,7 +703,11 @@ amount_bars = 10
 sensitivity = 5.0
 
 # Set the frequency range (in Hz) which it should visualize.
-freq_range = { start = 500, end = 5000 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 ### Encrusting wallpaper
@@ -655,7 +767,11 @@ gaussian_blur = { sigma = 1.0, kernel_size = 9 }
 # set the audio sensitivity how fast the pulsing should adjust
 sensitivity = 4.0
 # The frequency range which should be used for the edges
-freq_range = { start = 100, end = 300 }
+# There are also presets:
+# freq_range = "Bass"
+# freq_range = "Mid"
+# freq_range = "Treble"
+freq_range.Custom = { start = 500, end = 5000 }
 ```
 
 #### Light sources
@@ -692,12 +808,41 @@ uniform_pulse = true
 debug_sources = false
 
 [components.WallpaperLightSources.audio_conf]
-# the frequency range which should be used for the edges.
-# Those numbers should be the bass if I'm not mistaken.
-freq_range = { start = 150, end = 250 }
+# The frequency range which should be used for the edges
+# There are also presets:
+# freq_range = "Mid"
+# freq_range = "Treble"
+# freq_range.Custom = { start = 500, end = 5000 }
+freq_range = "Bass"
 
 # set the audio sensitivity how fast the pulsing should adjust
 sensitivity = 8.0
+```
+
+# Fields
+Here are description about some fields to avoid duplicated descriptions in the examples.
+
+## Color
+
+```toml
+# -- RGB example --
+# format: "#RRGGBB"
+
+Color = "#FF0000" # red
+
+# -- RGBA example --
+# format: "#RRGGBBAA"
+Color = "#00FF00FF" # green
+Color = "#00FF00AA" # a little transparent green
+
+# -- Environment variables --
+# Set the color in an environment variable.
+# The value of the environment variable must match with one of the other
+# formats (RGB or RGBA).
+
+# Example:
+# Start `vibe` with `MY_COLOR="#FF0000FF" vibe` (RGBA format)
+Color = "$MY_COLOR" # will become `Color = "#FF0000FF"` for `vibe`
 ```
 
 [shadertoy]: https://www.shadertoy.com/
