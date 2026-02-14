@@ -146,6 +146,14 @@ placement = "Bottom"
 #   - BassTrebleBass
 format = "BassTreble"
 
+# # (optional)
+# # Add a border to the bars.
+# # - `color`:
+# #   - format: RGBA.
+# #   - See the `Color` section in this wiki for more information.
+# # - `width`: The higher it is, the bigger border becomes. Just play around the given number.
+# border = { width = 0.1, color = "#FF0000FF"}
+
 # set the amount of bars you'd like to display
 [components.Bars.audio_conf]
 amount_bars = 60
@@ -416,6 +424,14 @@ max_height = 0.5
 #   - TrebleBassTreble
 #   - BassTrebleBass
 format = "TrebleBassTreble"
+
+# # (optional)
+# # Add a border to the bars.
+# # - `color`:
+# #   - format: RGBA.
+# #   - See the `Color` section in this wiki for more information.
+# # - `width`: The higher it is, the bigger border becomes. Just play around the given number.
+# border = { width = 0.1, color = "#FF0000FF"}
 
 # Set the placement of the graph on your screen.
 # Can be one of the following values:
