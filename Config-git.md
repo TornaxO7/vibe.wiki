@@ -665,6 +665,23 @@ outer = "#ffffffff"
 
 See [here](#color) for more information about the color setting.
 
+#### Radial - Presence Gradient
+
+![Example image](./images/radial-presence-gradient.png)
+
+Same as the [bar's presence gradient](#bars-variation-presence-gradient) just for the radial component.
+
+Set the color for the inner and outer part of the bars:
+
+```toml
+[components.Radial.variant.PresenceGradient]
+# format: RGBA
+low = "#0d0052ff"
+high = "#00ffffff"
+```
+
+See [here](#color) for more information about the color setting.
+
 ### Chessy
 
 Place a bunch of things in a grid like structure where each cell gets randomly assigned to
