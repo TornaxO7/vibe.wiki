@@ -232,53 +232,6 @@ low_presence = "#0d0052"
 
 See [here](#color) for more information about the color setting.
 
-#### Bars variation - FragmentCode
-
-![Example image](./images/bars_with_fragment_code.png)
-
-This is for people who would like to decorate the bars by writing the fragment shader on their own :D
-You can write the fragment shader in `wgsl` or `glsl`.
-There are some variables which you can access:
-
-- `wgsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.wgsl
-- `glsl`: https://github.com/TornaxO7/vibe/blob/main/vibe-renderer/src/components/bars/shaders/fragment_code_preamble.glsl
-
-##### `wgsl` example
-
-```toml
-[components.Bars.variant.FragmentCode]
-language = "Wgsl"
-
-path = "/tmp/fragment_code.wgsl"
-# or inline the code directly:
-# code = """
-# @fragment
-# fn main(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
-#     let color = sin(vec3<f32>(2., 4., 8.) * iTime * .25) * .2 + .6;
-#     let alpha = 1. - (pos.y / iResolution.y);
-#
-#     return vec4<f32>(color, alpha);
-# }
-# """
-```
-
-##### `glsl` example
-
-```toml
-[components.Bars.variant.FragmentCode]
-language = "Glsl"
-path = "/tmp/fragment_code.glsl"
-# or inline the code directly:
-# code = """
-# void main() {
-#     vec3 col = sin(vec3(2., 4., 8.) * iTime * .25) * .2 + .6;
-#     float alpha = 1. - gl_FragCoord.y / iResolution.y;
-#
-#     fragColor = vec4(col, alpha);
-# }
-# """
-```
-
 ### Fragment canvas
 
 Create a component to write [shadertoy]-_like_ shaders.
