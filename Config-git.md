@@ -227,7 +227,7 @@ The higher the bar is, the more it will use `high_presence` instead.
 [components.Bars.variant.PresenceGradient]
 # format: RGBA
 high_presence = "#00FFFFFF"
-low_presence = "#0d0052"
+low_presence = "#0d0052ff"
 ```
 
 See [here](#color) for more information about the color setting.
