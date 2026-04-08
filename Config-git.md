@@ -680,6 +680,41 @@ sensitivity = 5.0
 freq_range.Custom = { start = 500, end = 5000 }
 ```
 
+### Rising blocks (WIP)
+
+Spawns a "block" for each beat it detects and let it rise up and slowly fade out.
+
+```toml
+[[components]]
+[components.RisingBlocks]
+# set the maximum height of the canvas where the blocks will rise up to
+# Examples:
+#   - `1.0` means 100% (it will use your full monitor height)
+#   - `0.25` means 25% of your full monitor height will be used 
+canvas_height = 0.8
+
+# Set the speed of how fast the blocks should rise up. The higher the value is, the faster it will be.
+speed = 0.8
+
+# # (optional)
+# # Set the easing effect for the rising-effect. Can be one of the following values:
+# #   - `in_sine`
+# #   - `out_sine`
+# #   - `in_out_sine`
+# #
+# #   - `in_cubic`
+# #   - `out_cubic`
+# #   - `in_out_cubic`
+# easing = "out_sine"
+
+[components.RisingBlocks.background]
+# set the background color (rgba)
+color = "#FF0000FF"
+
+# set the foreground color (rgba)
+foreground = {color = "#00FFFFFF"}
+```
+
 ### Encrusting wallpaper
 
 This kind of components adds some effects to the wallpaper which you give to it.
