@@ -749,6 +749,15 @@ speed = 0.8
 # #   - `in_out_cubic`
 # easing = "out_sine"
 
+# # (optional)
+# # Spawn the blocks at random places
+# spawn_random = true
+
+# # (optional)
+# # Set the threshold which a frequency must reach before a block can be spawned for it.
+# # Should be within the range [0, 1]. Examples: 0.9, 0.5, 0.1
+# beat_threshold = 0.5
+
 [components.RisingBlocks.background]
 # set the background color (rgba)
 color = "#FF0000FF"
