@@ -38,7 +38,7 @@ backend = "VULKAN"
 # # ---
 # [default_component.FragmentCanvas.audio_conf]
 # amount_bars = 60
-# sensitivity = 2.0
+# down = 2.0
 # freq_range.Custom = { start = 50, end = 5000 }
 # [default_component.FragmentCanvas.fragment_code]
 # language = "Wgsl"
@@ -158,9 +158,15 @@ format = "BassTreble"
 [components.Bars.audio_conf]
 amount_bars = 60
 
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values (bars) should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values (bars) should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -255,9 +261,15 @@ The config looks as follows:
 [components.FragmentCanvas.audio_conf]
 amount_bars = 60
 
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -325,9 +337,15 @@ base_color = "#008080" # teal
 movement_speed = 0.009999999776482582
 
 [components.Aurodio.audio_conf]
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # You can add any amount of those `[[components.Aurodio.layers]]`.
 # Each one will be used to render one layer of those glowing lines.
@@ -409,9 +427,15 @@ placement = "Bottom"
 # rotation = 90.0
 
 [components.Graph.audio_conf]
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -496,9 +520,15 @@ position = [0.5, 0.5]
 # Set the amount of "spikes"/"bars" for each half of the circle.
 amount_bars = 30
 
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -575,9 +605,15 @@ format = "TrebleBassTreble"
 # set the amount of bars
 amount_bars = 60
 
-# Set how fast the bars should adjust to the new height.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 2.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -668,9 +704,15 @@ zoom_factor = 5.0
 #                         you'd like to represent out of those `10` bars.
 amount_bars = 10
 
-# Set how fast each cell should adjust to the frequency.
-# The higher the value, the faster they are adjusting to the new heights.
-sensitivity = 5.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
 
 # Set the frequency range (in Hz) which it should visualize.
 # There are also presets:
@@ -769,8 +811,16 @@ pulse_brightness = 4.0
 gaussian_blur = { sigma = 1.0, kernel_size = 9 }
 
 [components.WallpaperPulseEdges.audio_conf]
-# set the audio sensitivity how fast the pulsing should adjust
-sensitivity = 4.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
+
 # The frequency range which should be used for the edges
 # There are also presets:
 # freq_range = "Bass"
@@ -820,8 +870,16 @@ debug_sources = false
 # freq_range.Custom = { start = 500, end = 5000 }
 freq_range = "Bass"
 
-# set the audio sensitivity how fast the pulsing should adjust
-sensitivity = 8.0
+# # (optional)
+# # Set how fast the audio values should go up/rise up to the new audio spike.
+# # The lower the value, the faster they are adjusting to the new heights.
+# up = 0.77
+
+# # (optional)
+# # Set how fast the audio values should go down/fall.
+# # The higher the value, the faster they are adjusting to the new heights.
+# down = 4.0
+
 ```
 
 # Fields
