@@ -28,7 +28,7 @@ backend = "VULKAN"
 # # Pick the desired output and replace the text with the brackets below with your picked device.
 # #
 # # If this field omitted `vibe` will try to use your default audio output device.
-# output_device_name = "<your output device name>"
+# output_device_id = "<your output device id>"
 
 # # (optional)
 # # [default_component.<component>]
